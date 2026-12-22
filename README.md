@@ -8,12 +8,12 @@
 
 ![24 cubes of each size filling an 8×12×25 box](images/tiling.png)
 
-The problem is from Erich Friedman's Math Magic, [May 2005](https://erich-friedman.github.io/mathmagic/0505.html), where the answer is called c(1,4). On 22 December 2026 the table there gave c(1,4) as "10-24", with a note that Michael Beeler showed c(1,4) > 10.
+The problem is from Erich Friedman's Math Magic, [May 2005](https://erich-friedman.github.io/mathmagic/0505.html), where the answer is called c(1,4). Before this result, the table there gave c(1,4) as "10-24", with a note that Michael Beeler showed c(1,4) > 10. The page was updated on 22 December 2026 and now lists c(1,4) = 24 and c(1,5) as "18-32".
 
 ## What is new
 
 - **New:** a proof that 24 is optimal, so **c(1,4) = 24**. For 24 of each size, 8×12×25 is also the only possible box.
-- **New:** a better lower bound for cubes of sides 1 to 5, **c(1,5) ≥ 18**. The table gave "2-32". The upper bound 32 is unchanged.
+- **New:** a better lower bound for cubes of sides 1 to 5, **c(1,5) ≥ 18**. The table used to give "2-32". The upper bound 32 is unchanged.
 - **Not new:** the tiling with 24 of each size, which is already on the Math Magic page.
 
 ## Status

@@ -34,7 +34,7 @@ A 4-cube has to fit, so $a,b,c\ge4$.
 
 ## Step 1. No side is 4, 5, 6 or 7
 
-Suppose one side is $a\in\{4,5,6,7\}$. Stand the box so that this side is vertical, and divide it into vertical columns of $a$ cells.
+Suppose one side is $a\in\lbrace 4,5,6,7\rbrace$. Stand the box so that this side is vertical, and divide it into vertical columns of $a$ cells.
 
 **$a=5,6,7$.** A column is shorter than 8, so it meets at most one 4-cube. Each 4-cube occupies 16 columns, so exactly $16k$ columns meet a 4-cube. Each of them has $a-4$ cells left, which must be filled by cubes of side at most $a-4$.
 
@@ -72,7 +72,7 @@ This also holds for **every** $k$.
 
 ## Step 3. For $k\le23$ only four boxes remain
 
-Now $8\le a\le b\le c$, no side is 10, and $abc=100k\le2300$. So $a\le13$ and $a\in\{8,9,11,12,13\}$.
+Now $8\le a\le b\le c$, no side is 10, and $abc=100k\le2300$. So $a\le13$ and $a\in\lbrace 8,9,11,12,13\rbrace$.
 
 - **$a=8$.** Then $2bc=25k$, so $k=2m$ and $bc=25m\le275$, which gives $8\le b\le16$.
   - If $5\nmid b$, then $25\mid c$. Since $b\ge8$, we have $c\le34$, so $c=25$ and $b=m\le11$. This leaves $b=8,9,11$.
@@ -120,7 +120,7 @@ Consider a line of cells in a red slice. It splits into segments of length 3 and
 
 **$8\times15\times15$ ($k=18$).** This one takes three steps.
 
-1. *Each red slice has nine 3-cubes and nine 4-cubes.* Let a slice contain $u$ 3-cubes and $v$ 4-cubes. Then $9u+16v=225$, so $9\mid v$, and $16v\le225$ gives $v\in\{0,9\}$. The two slices together contain 18 4-cubes, so $v=9$ and $u=9$ in both.
+1. *Each red slice has nine 3-cubes and nine 4-cubes.* Let a slice contain $u$ 3-cubes and $v$ 4-cubes. Then $9u+16v=225$, so $9\mid v$, and $16v\le225$ gives $v\in\lbrace 0,9\rbrace$. The two slices together contain 18 4-cubes, so $v=9$ and $u=9$ in both.
 
 2. *The 3-cubes cover a cross of width 3.* A line of length 15 is either five 3s (a *pure* line) or one 3 and three 4s (a *mixed* line, with 12 cells in 4-cubes). The 4-cubes cover $9\cdot16=144=12\cdot12$ cells, so there are exactly 12 mixed rows and 3 pure rows, and likewise for columns. Every cell of a 4-cube lies in a mixed row and a mixed column. There are exactly 144 such cells, so **these cells are exactly the ones covered by 4-cubes, and all other cells are covered by 3-cubes**.
 

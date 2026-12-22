@@ -12,15 +12,15 @@ The problem is from Erich Friedman's Math Magic, [May 2005](https://erich-friedm
 
 ## What is new
 
-- **New:** a proof that 24 is optimal, so **c(1,4) = 24**. For 24 of each size, 8×12×25 is also the only possible box (this last part is computer-assisted).
+- **New:** a proof that 24 is optimal, so **c(1,4) = 24**. For 24 of each size, 8×12×25 is also the only possible box.
 - **New:** a better lower bound for cubes of sides 1 to 5, **c(1,5) ≥ 18**. The table gave "2-32". The upper bound 32 is unchanged.
 - **Not new:** the tiling with 24 of each size, which is already on the Math Magic page.
 
 ## Status
 
-- The proof and the programs were produced by Claude, an AI model made by Anthropic, at the request of the repository owner.
+- The proof, the Lean formalization and the programs were produced by Claude, an AI model made by Anthropic, at the request of the repository owner.
 - **No human mathematician has reviewed this work yet.** Corrections are welcome; please open an issue.
-- The proof is not formalized in a proof assistant.
+- All results listed as new above are fully formalized in Lean 4. The Lean statement allows rotated cubes and boxes with arbitrary real sides.
 - A search on 22 December 2026 (arXiv, OEIS, web, GitHub) found no earlier solution. That does not rule out unpublished or unindexed work.
 
 ## The idea
@@ -33,13 +33,14 @@ The volume must be 100k, so for k ≤ 23 there are only 199 possible boxes. They
 2. **A side of length 10** (23 boxes). Cut the box into 10 slices and paint slices 3, 4, 7, 8 red. One cube of each size needs at least 32 + 9 = 41 red cells, but on average only 40 are available.
 3. **The other 4 boxes have a side of length 8.** Paint slices 3 and 6 red. Now the red cells are exactly enough, so these slices contain only cubes of sides 3 and 4, and each box leads to a contradiction.
 
-The full proof is in [`PROOF.md`](PROOF.md). It is elementary and does not depend on a computer.
+The full proof is in [`PROOF.md`](PROOF.md). It is elementary and does not depend on a computer. An appendix proves c(1,5) ≥ 18 in the same way.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
 | [`PROOF.md`](PROOF.md) | Complete written proof ([Chinese version](PROOF.zh.md)) |
+| [`lean/`](lean/) | Lean 4 formalization of c(1,4) = 24, the uniqueness of the box, and c(1,5) ≥ 18 |
 | [`demo/index.html`](demo/index.html) | Interactive 3D page. Download it and open it in a browser; it works offline ([Chinese version](demo/index.zh.html)) |
 | [`prove/`](prove/) | The two search methods |
 | [`verify/`](verify/) | Independent checks |
@@ -47,7 +48,19 @@ The full proof is in [`PROOF.md`](PROOF.md). It is elementary and does not depen
 
 ## Checking it yourself
 
-These need only Python 3 and Node.js and finish in seconds.
+**Lean** (Lean 4.36.0, Mathlib v4.36.0). In `lean/`:
+
+```bash
+lake exe cache get
+```
+
+```bash
+lake build
+```
+
+The build ends by printing the axioms used by the main theorems. They are `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean. There is no `sorry` and no `native_decide`. See [`lean/README.md`](lean/README.md) for the exact statements.
+
+**Other checks.** These need only Python 3 and Node.js and finish in seconds.
 
 The tiling, checked by two programs that share no code:
 
@@ -63,6 +76,12 @@ The individual claims in the written proof:
 
 ```bash
 python3 verify/check_steps.py
+```
+
+The weights used in the appendix and in Lean:
+
+```bash
+python3 verify/check_weights.py
 ```
 
 The integer weight certificates for all 225 impossible boxes with k ≤ 24:
@@ -87,13 +106,13 @@ Both methods were first tested on the known values c(1,2) = 4 and c(1,3) = 8. On
 
 ## Sides 1 to 5
 
-All 157 boxes with k ≤ 17 have an integer weight certificate, which proves c(1,5) ≥ 18:
+The appendix of [`PROOF.md`](PROOF.md) proves c(1,5) ≥ 18, and [`lean/Five.lean`](lean/Five.lean) formalizes it. No tiling with fewer than 32 of each size was found, so the answer is still open between 18 and 32.
+
+An earlier computer check is also included. It has integer weight certificates for 373 of the 386 boxes with k ≤ 31, including all 157 boxes with k ≤ 17:
 
 ```bash
 python3 verify/check_cert.py data/certificates-1to5.jsonl.gz
 ```
-
-The file contains certificates for 373 of the 386 boxes with k ≤ 31. The exhaustive search confirmed 150 of the 157 boxes with k ≤ 17 and did not finish within the time limit on the other 7. No tiling with fewer than 32 of each size was found.
 
 ## License
 

@@ -132,6 +132,19 @@ Consider a line of cells in a red slice. It splits into segments of length 3 and
 
 So no $k\le23$ is possible.
 
+### A shorter way to exclude these boxes
+
+The four boxes can also be excluded with weights, and the length of the third side does not matter. This is the version used in the Lean files. Give each line of cells parallel to the third side a weight, depending on its position in the $8\times b$ cross-section. A set has volume 100, so the box offers each set $\frac{100}{8b}$ times the sum of the weights.
+
+| cross-section | weights | least per layer for sides 1, 2, 3, 4 | a set needs | available |
+|---|---|---|---|---|
+| 8 × 8 | 1 at rows 3, 6 and columns 3, 6 | 0, 0, 1, 1 | 7 | 6.25 |
+| 8 × 9 | 1 at rows 3, 6 and columns 2, 3, 4, 6, 7, 8 | 0, 0, 2, 3 | 18 | ≈ 16.67 |
+| 8 × 11 | 1 at rows 3, 6 and columns 3, 6, 9 | 0, 0, 1, 1 | 7 | ≈ 6.82 |
+| 8 × 15 | 2 at rows 3, 6 and odd columns; 1 at the other rows and even columns | 0, 2, 6, 10 | 62 | ≈ 61.67 |
+
+A set needs $1\cdot m_1+2\cdot m_2+3\cdot m_3+4\cdot m_4$, where $m_s$ is the least weight per layer, because an $s$-cube has $s$ layers. The numbers can be checked with [`verify/check_weights.py`](verify/check_weights.py).
+
 ---
 
 ## Step 6. $k=24$ works
@@ -151,9 +164,9 @@ This tiling is not new. It has the same structure as the 24-of-each tiling alrea
 
 ---
 
-## Remark: for $k=24$ the box is unique (computer-assisted)
+## Remark: for $k=24$ the box is unique
 
-For $k=24$, six boxes have all sides at least 8. Four of them have a side equal to 10 and are excluded by Step 2. The box $8\times15\times20$ is excluded by both computer methods below. So $8\times12\times25$ is the only possible box. It may still have other tilings.
+For $k=24$, six boxes have all sides at least 8. Four of them have a side equal to 10 and are excluded by Step 2. The box $8\times15\times20$ has an $8\times15$ cross-section and is excluded by the table after Step 5. So $8\times12\times25$ is the only possible box. It may still have other tilings.
 
 ## Computer checks
 
@@ -163,3 +176,49 @@ Two methods were applied to all 226 integer boxes with $1\le k\le24$, including 
 2. **Weight certificates** ([`prove/cert.py`](prove/cert.py) finds them, [`verify/check_cert.py`](verify/check_cert.py) checks them in exact integer arithmetic): give each cell a weight so that $k$ sets must cover more weight than the whole box has. The same 225 boxes have such a certificate, and $8\times12\times25$ has none.
 
 [`verify/check_steps.py`](verify/check_steps.py) also checks by enumeration the individual claims in Steps 1 to 5. Results for each box are in [`data/boxes.csv`](data/boxes.csv).
+
+## Lean
+
+The theorem, the uniqueness of the box and the bound in the appendix are formalized in Lean 4, including Step 0 with rotated cubes and real side lengths. See [`lean/README.md`](lean/README.md).
+
+---
+
+## Appendix: sides 1 to 5 need at least 18 of each
+
+**Theorem.** If $k\ge1$ cubes of each of the sides 1, 2, 3, 4, 5 fill a box, then $k\ge18$.
+
+Step 0 applies without change. A set now has volume $1+8+27+64+125=225$, so $abc=225k$, and $a,b,c\ge5$.
+
+**One side.** Cut the box into slices along a side of length $a$ and give each slice a weight. The table lists the least total weight of $s$ consecutive slices for $s=1,\dots,5$. An $s$-cube covers $s^2$ cells in each slice, which gives the weight that a set needs. The box offers each set $225/a$ times the sum of the slice weights.
+
+| side | slice weights | least for $s=1,\dots,5$ | a set needs | available |
+|---|---|---|---|---|
+| 5 | 0 0 1 0 0 | 0, 0, 1, 1, 1 | 50 | 45 |
+| 6 | 0 0 1 1 0 0 | 0, 0, 1, 2, 2 | 91 | 75 |
+| 7 | 0 0 0 1 0 0 0 | 0, 0, 0, 1, 1 | 41 | ≈ 32.14 |
+| 8 | 0 0 0 1 1 0 0 0 | 0, 0, 0, 1, 2 | 66 | 56.25 |
+| 9 | 0 1 1 0 2 0 1 1 0 | 0, 1, 2, 2, 4 | 154 | 150 |
+| 10 | 0 0 1 1 0 0 1 1 0 0 | 0, 0, 1, 2, 2 | 91 | 90 |
+| 11 | 0 0 0 1 0 0 0 1 0 0 0 | 0, 0, 0, 1, 1 | 41 | ≈ 40.91 |
+| 12 | 0 0 1 1 1 0 0 1 1 1 0 0 | 0, 0, 1, 2, 3 | 116 | 112.5 |
+| 16 | 0 1 1 1 1 0 1 1 1 1 0 1 1 1 1 0 | 0, 1, 2, 3, 4 | 170 | 168.75 |
+
+So no side has length 5 to 12 or 16. This holds for every $k$.
+
+**Four boxes remain for $k\le17$.** Let $13\le a\le b\le c$ with $abc=225k\le3825$. Then $a\le15$.
+
+- $a=13$ or $14$: then $k=a$ and $bc=225$, so $b=c=15$.
+- $a=15$: then $bc=15k\le255$. Since $17\cdot17>255$ and 16 is excluded, $b=15$ and $c=k$, so $c=15$ or $17$.
+
+**These four boxes.** Mark a cell if each of its coordinates is in the given list. Every 4-cube and every 5-cube then contains at least the stated number of marked cells.
+
+| box | $k$ | coordinates | 4-cube | 5-cube | needed | marked cells |
+|---|---|---|---|---|---|---|
+| 13 × 15 × 15 | 13 | 3, 4, 5, 7, 9, 10, 11 along 13; 4, 8, 12 along both 15s | 2 | 3 | 65 | 63 |
+| 14 × 15 × 15 | 14 | 4, 8, 12 along every side | 1 | 1 | 28 | 27 |
+| 15 × 15 × 15 | 15 | 4, 8, 12 along every side | 1 | 1 | 30 | 27 |
+| 15 × 15 × 17 | 17 | 4, 8, 12 along both 15s; 3, 4, 5, 8, 9, 10, 13, 14, 15 along 17 | 2 | 3 | 85 | 81 |
+
+In each case more marked cells are needed than there are. So $k\ge18$. $\blacksquare$
+
+The numbers in this appendix can be checked with [`verify/check_weights.py`](verify/check_weights.py).

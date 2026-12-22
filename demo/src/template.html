@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>At least 24 cubes of each size</title>
+<style>
+:root{--bg:#eef0ee;--card:#ffffff;--ink:#1d2733;--mute:#5b6672;--line:#cfd5d6;--c4:#2a5ea8;--c3:#1a9c86;--c2:#e59a1f;--c1:#8c6bb8;--red:#d8392b}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;min-height:100%}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:14px 24px 10px}
+h1{font-size:22px;margin:0;font-weight:700;flex:1 1 320px}
+nav{display:flex;gap:4px;background:#dde1e0;border-radius:10px;padding:4px}
+button{font:inherit;color:inherit;border:0;background:none;border-radius:7px;padding:6px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+nav button[aria-selected=true]{background:var(--card);font-weight:700}
+main{flex:1;position:relative;min-height:0}
+#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.panel{position:absolute;left:24px;top:12px;width:min(330px,calc(100% - 48px));background:rgba(255,255,255,.92);border-radius:14px;padding:16px 20px}
+.panel h2{font-size:18px;margin:0 0 6px}.panel p{margin:6px 0;color:var(--mute);font-size:15px}.panel b{color:var(--ink)}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0;font-variant-numeric:tabular-nums}
+.sw{width:20px;height:20px;border-radius:5px;flex:none}.row .n{margin-left:auto;font-weight:700;font-size:19px}
+.dock{position:absolute;left:24px;right:24px;bottom:18px;background:rgba(255,255,255,.92);border-radius:14px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.dock label{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:15px;white-space:nowrap}
+.dock .grow{flex:1 1 260px}.dock .grow input{flex:1;min-width:60px}input[type=range]{accent-color:var(--c4)}
+.main{background:var(--ink);color:#fff;min-width:92px}.val{color:var(--ink);font-weight:700;min-width:64px;font-variant-numeric:tabular-nums}
+.bar{height:26px;border-radius:0 4px 4px 0;background:var(--red)}.barl{display:flex;justify-content:space-between;font-size:15px;margin-top:10px}
+#board{position:absolute;inset:0;overflow:auto;padding:6px 24px 24px}
+#say{font-size:22px;margin:4px 0 8px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin:4px 0 14px}.keys .row{margin:0}.keys .n{margin-left:2px}
+.kr{display:grid;grid-template-columns:64px 1fr;align-items:center;margin-bottom:3px}.kr>span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.tiles{display:flex;flex-wrap:wrap;gap:3px}
+.t{height:23px;min-width:67px;padding:0 5px;border-radius:4px;font-size:12px;line-height:23px;text-align:center;color:#fff;background:var(--ink);font-variant-numeric:tabular-nums;transition:background .4s,color .4s}
+.t.d1{background:#d3deed;color:#36557f}.t.d2{background:#cde8e2;color:#1b5f53}.t.d3{background:#f8e2bb;color:#704a08}
+.t.win{background:var(--red);font-weight:700;font-size:15px;height:30px;line-height:30px;padding:0 16px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;max-width:300px;display:none;z-index:9}
+[hidden]{display:none!important}
+.clean header,.clean .dock{display:none}
+@media(min-width:1500px){.t{height:29px;line-height:29px;font-size:14px;min-width:75px;padding:0 3px}.kr{grid-template-columns:76px 1fr}.kr>span{font-size:16px}#say{font-size:27px}.keys{font-size:18px}.t.win{height:38px;line-height:38px;font-size:19px}}
+@media(max-width:700px){#p2 .barl,#p2 .bar,#p2 p:first-of-type{display:none}#say{font-size:18px}header{padding:10px 14px 6px}h1{font-size:18px}.panel{left:12px;top:6px;padding:10px 14px;width:calc(100% - 24px)}#p1 .row{display:inline-flex;margin:2px 12px 2px 0}#p1 p{display:none}.dock{left:12px;right:12px;bottom:10px}#board{padding:6px 12px 20px}nav button{padding:6px 11px}}
+</style></head><body>
+<header><h1>Equally many cubes of sides 1, 2, 3, 4 filling a box: at least 24 of each</h1>
+<nav role="tablist"><button role="tab" data-t="1">Build the box</button><button role="tab" data-t="2">Why not fewer</button><button role="tab" data-t="3">The 199 boxes</button></nav></header>
+<main><div id="stage"></div>
+<section class="panel" id="p1"><h2>Box 8 × 12 × 25</h2><div id="counts"></div><p>24 cubes of each size, 96 in all, fill the 2400 cells exactly.</p></section>
+<section class="panel" id="p2" hidden><h2>A side of length 10 is impossible</h2>
+<p>Cut the box into 10 slices along that side and paint slices <b>3, 4, 7, 8</b> red. No cube can avoid the red slices:</p>
+<div class="row"><i class="sw" style="background:var(--c4)"></i><span>Side 4: at least 2 slices, 2×16</span><span class="n">32</span></div>
+<div class="row"><i class="sw" style="background:var(--c3)"></i><span>Side 3: at least 1 slice, 1×9</span><span class="n">9</span></div>
+<p id="now"></p>
+<div class="barl"><span>Red cells needed per set</span><b>41</b></div><div class="bar" style="width:100%"></div>
+<div class="barl"><span>Red cells available per set</span><b>40</b></div><div class="bar" style="width:97.56%;opacity:.55"></div>
+<p>A set is one cube of each size, with volume 100. Red cells are 4/10 of the box, so each set gets only 40. <b>Always one short.</b></p></section>
+<div id="board" hidden><h2 id="say"></h2><div class="keys" id="keys"></div><div id="rows"></div></div>
+<div class="dock" id="d1"><button class="main" id="play">Play</button><label class="grow">Progress<input type="range" id="prog" min="0" max="96" step="1" value="96"><span class="val" id="pv"></span></label><label>Speed<input type="range" id="speed" min="1" max="12" value="5"></label><label>Pull apart<input type="range" id="boom" min="0" max="100" value="0"></label><label><input type="checkbox" id="spin">Rotate</label></div>
+<div class="dock" id="d2" hidden><button class="main" id="slide">Slide</button><label class="grow">Cube position<input type="range" id="pos" min="0" max="1000" value="0"></label></div>
+<div class="dock" id="d3" hidden><button class="main" id="next">Next</button><span id="hint"></span></div>
+</main><div id="tip"></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*JS*/</script></body></html>
